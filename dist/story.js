@@ -1,0 +1,16 @@
+const $=s=>document.querySelector(s),viewer=$('#viewer'),letter=$('#letter')
+const notes=[
+['My dearest Yatri,','I tried to pick one picture of you for this letter. I got as far as the one with the chocolate cake, then the one with the wings, then the one where you’re laughing in my arms. So I kept them all.','I hope this year gives you something you’ve been quietly wishing for. And when it happens, I hope I’m close enough to see your face before you even say a word.','Happiest birthday, my love. I’m so glad I get to know you.'],
+['Come a little closer, Yatri.','Imagine my arms around you, just like in our mirror picture. Now stay there a second longer.','Send me a little ♡ when you read this. I’ll know exactly what you mean.'],
+['A tiny confession','I put fourteen pictures here because I couldn’t pick a favorite. But in every single one with both of us, I’m looking at you first.','Also, if you’re smiling right now, I’ll be taking full credit.'],
+['Rest here, love.','You can tell me the whole story three times, jump straight to the part that hurt, or say absolutely nothing.','Save a little space next to you. I’d love to sit there and make the evening easier.']]
+function openNote(n){const [title,...lines]=notes[n];$('#letter h3').textContent=title;$('#letter div').innerHTML=lines.map(l=>'<p>'+l+'</p>').join('');letter.showModal();letter.scrollTop=0}
+const captions=['The laugh I want to grow old with.','I could stay right here.','A little blurry. Still a keeper.','My arm knows where it belongs.','So that’s where you hide your wings.','All those roses and I’m looking at you.','Same mirror. Same butterflies.','Three little words on your sweater.','One more selfie? Always.','The birthday girl and her chocolate cake.','That smile gets the last bite.','My favorite seat is next to you.','I love the way we lean in.','Let’s take this one again in fifty years.']
+let index=0
+order.forEach((v,j)=>$('.film').insertAdjacentHTML('beforeend','<button onclick="photo('+j+')"><img loading="lazy" src="'+v+'.jpg" alt="'+alt[v-1]+'"></button>'))
+function photo(j){index=(j+14)%14;let v=order[index];$('#viewer img').src=v+'.jpg';$('#viewer img').alt=alt[v-1];$('#viewer div').textContent=captions[index];if(!viewer.open)viewer.showModal()}
+onkeydown=e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))photo(index+(e.key==='ArrowRight'?1:-1))}
+let x;viewer.ontouchstart=e=>x=e.touches[0].clientX;viewer.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>55)photo(index+Math.sign(d))}
+const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{target.classList.toggle('seen',isIntersecting);$('nav a[href="#'+target.id+'"]').classList.toggle('active',isIntersecting)}),{threshold:0.45})
+document.querySelectorAll('section').forEach(s=>{ $('nav').insertAdjacentHTML('beforeend','<a href="#'+s.id+'" aria-label="'+s.id+'"></a>');observer.observe(s);if(s.id!=='album')for(let i=0;i<32;i++)s.insertAdjacentHTML('beforeend','<i style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*14+'s"></i>')})
+function blow(){$('.candle').classList.add('out');setTimeout(()=>{$('#flame').hidden=true;$('.ticket').hidden=false;$('#wish h2').innerHTML='My wish is <em>you, Yatri.</em>';$('#wish p').hidden=true},500)}
